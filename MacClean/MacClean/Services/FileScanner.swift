@@ -1,5 +1,9 @@
 import Foundation
 
+struct ScanResult: Sendable {
+    let skippedPaths: Int
+}
+
 actor FileScanner {
     private static let protectedPrefixes = [
         "/System", "/usr", "/bin", "/sbin", "/private/var/db"
@@ -17,16 +21,24 @@ actor FileScanner {
         configuration: ScanConfiguration,
         onItem: @Sendable @escaping (FileItem) -> Void,
         onProgress: @Sendable @escaping (ScanProgress) -> Void
-    ) async throws {
+    ) async throws -> ScanResult {
         var filesScanned = 0
         var totalSize: Int64 = 0
+        nonisolated(unsafe) var skippedCount = 0
+        let engine = SafetyEngine.current()
 
         for scanPath in configuration.scanPaths {
             guard let enumerator = FileManager.default.enumerator(
                 at: scanPath,
                 includingPropertiesForKeys: Array(Self.resourceKeys),
                 options: configuration.includeHiddenFiles ? [] : [.skipsHiddenFiles],
-                errorHandler: { _, _ in true } // skip errors, continue scanning
+                errorHandler: { _, error in
+                    let nsError = error as NSError
+                    if nsError.domain == NSCocoaErrorDomain && nsError.code == NSFileReadNoPermissionError {
+                        skippedCount += 1
+                    }
+                    return true // continue scanning
+                }
             ) else { continue }
 
             for case let fileURL as URL in enumerator {
@@ -67,7 +79,8 @@ actor FileScanner {
                                 size: dirSize,
                                 category: category,
                                 isDirectory: true,
-                                modificationDate: resourceValues.contentModificationDate
+                                modificationDate: resourceValues.contentModificationDate,
+                                riskLevel: engine.classify(fileURL, suggested: .safe)
                             )
                             onItem(item)
                             totalSize += dirSize
@@ -83,7 +96,8 @@ actor FileScanner {
                             size: size,
                             category: category,
                             isDirectory: false,
-                            modificationDate: resourceValues.contentModificationDate
+                            modificationDate: resourceValues.contentModificationDate,
+                            riskLevel: engine.classify(fileURL, suggested: .review)
                         )
                         onItem(item)
                         totalSize += size
@@ -106,6 +120,8 @@ actor FileScanner {
             totalSizeFound: totalSize,
             currentPath: "Scan complete"
         ))
+
+        return ScanResult(skippedPaths: skippedCount)
     }
 
     private static func directorySize(at url: URL) -> Int64 {

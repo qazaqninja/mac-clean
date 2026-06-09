@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct BulkActionBar: View {
-    @Environment(ScannerViewModel.self) private var viewModel
+    @Environment(LargeFilesViewModel.self) private var viewModel
 
     var body: some View {
         @Bindable var vm = viewModel

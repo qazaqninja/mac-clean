@@ -16,7 +16,7 @@
 		A100000007 /* PermissionChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000007; };
 		A100000008 /* FileScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000008; };
 		A100000009 /* DeletionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000009; };
-		A100000010 /* ScannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000010; };
+		A100000010 /* LargeFilesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000010; };
 		A100000011 /* CategoryBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000011; };
 		A100000012 /* FilterBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000012; };
 		A100000013 /* ScanControlBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000013; };
@@ -26,6 +26,63 @@
 		A100000017 /* FileListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000017; };
 		A100000018 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000018; };
 		A100000019 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000019; };
+		A100000020 /* DeletionResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000022; };
+		A100000021 /* AppModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000023; };
+		A100000022 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000024; };
+		A100000023 /* RiskLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000025; };
+		A100000024 /* JunkGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000026; };
+		A100000025 /* InstalledApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000027; };
+		A100000026 /* DuplicateGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000028; };
+		A100000027 /* DirNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000029; };
+		A100000028 /* MaintenanceTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000030; };
+		A100000029 /* FileKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000031; };
+		A100000030 /* SafetyRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000032; };
+		A100000031 /* SafetyEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000033; };
+		A100000032 /* ExclusionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000034; };
+		A100000033 /* DiskStatsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000035; };
+		A100000034 /* URLSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000036; };
+		A100000035 /* JunkScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000037; };
+		A100000036 /* XcodeJunkScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000038; };
+		A100000037 /* AppInventoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000039; };
+		A100000038 /* LeftoverFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000040; };
+		A100000039 /* DuplicateFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000041; };
+		A100000040 /* DiskIndexService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000042; };
+		A100000041 /* MaintenanceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000043; };
+		A100000042 /* PrivilegedRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000044; };
+		A100000043 /* SystemJunkViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000045; };
+		A100000044 /* UninstallerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000046; };
+		A100000045 /* DuplicatesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000047; };
+		A100000046 /* SpaceLensViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000048; };
+		A100000047 /* SmartScanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000049; };
+		A100000048 /* MaintenanceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000050; };
+		A100000049 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000051; };
+		A100000050 /* DiskUsageRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000052; };
+		A100000051 /* ModuleCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000053; };
+		A100000052 /* RiskBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000054; };
+		A100000053 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000055; };
+		A100000054 /* CleanConfirmationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000056; };
+		A100000055 /* CleanResultsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000057; };
+		A100000056 /* SystemJunkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000058; };
+		A100000057 /* JunkGroupRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000059; };
+		A100000058 /* UninstallerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000060; };
+		A100000059 /* AppRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000061; };
+		A100000060 /* LeftoverListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000062; };
+		A100000061 /* DuplicatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000063; };
+		A100000062 /* DuplicateGroupRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000064; };
+		A100000063 /* SpaceLensView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000065; };
+		A100000064 /* TreemapCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000066; };
+		A100000065 /* TreemapLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000067; };
+		A100000066 /* BreadcrumbBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000068; };
+		A100000067 /* SmartScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000069; };
+		A100000068 /* MaintenanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000070; };
+		A100000069 /* MaintenanceTaskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000071; };
+		A100000070 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000072; };
+		A100000071 /* LargeFilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000073; };
+		A100000072 /* SafetyEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000074; };
+		A100000073 /* TreemapLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000075; };
+		A100000074 /* LeftoverFinderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000076; };
+		A100000075 /* DuplicateFinderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000077; };
+		A100000076 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B100000078; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -39,7 +96,7 @@
 		B100000007 /* PermissionChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionChecker.swift; sourceTree = "<group>"; };
 		B100000008 /* FileScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileScanner.swift; sourceTree = "<group>"; };
 		B100000009 /* DeletionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletionService.swift; sourceTree = "<group>"; };
-		B100000010 /* ScannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerViewModel.swift; sourceTree = "<group>"; };
+		B100000010 /* LargeFilesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeFilesViewModel.swift; sourceTree = "<group>"; };
 		B100000011 /* CategoryBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryBadge.swift; sourceTree = "<group>"; };
 		B100000012 /* FilterBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterBar.swift; sourceTree = "<group>"; };
 		B100000013 /* ScanControlBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanControlBar.swift; sourceTree = "<group>"; };
@@ -51,10 +108,75 @@
 		B100000019 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B100000020 /* MacClean.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacClean.entitlements; sourceTree = "<group>"; };
 		B100000021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B100000022 /* DeletionResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletionResultsView.swift; sourceTree = "<group>"; };
+		B100000023 /* AppModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModule.swift; sourceTree = "<group>"; };
+		B100000024 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		B100000025 /* RiskLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiskLevel.swift; sourceTree = "<group>"; };
+		B100000026 /* JunkGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JunkGroup.swift; sourceTree = "<group>"; };
+		B100000027 /* InstalledApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstalledApp.swift; sourceTree = "<group>"; };
+		B100000028 /* DuplicateGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateGroup.swift; sourceTree = "<group>"; };
+		B100000029 /* DirNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirNode.swift; sourceTree = "<group>"; };
+		B100000030 /* MaintenanceTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceTask.swift; sourceTree = "<group>"; };
+		B100000031 /* FileKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileKind.swift; sourceTree = "<group>"; };
+		B100000032 /* SafetyRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafetyRules.swift; sourceTree = "<group>"; };
+		B100000033 /* SafetyEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafetyEngine.swift; sourceTree = "<group>"; };
+		B100000034 /* ExclusionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExclusionStore.swift; sourceTree = "<group>"; };
+		B100000035 /* DiskStatsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskStatsService.swift; sourceTree = "<group>"; };
+		B100000036 /* URLSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSize.swift; sourceTree = "<group>"; };
+		B100000037 /* JunkScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JunkScanner.swift; sourceTree = "<group>"; };
+		B100000038 /* XcodeJunkScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XcodeJunkScanner.swift; sourceTree = "<group>"; };
+		B100000039 /* AppInventoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInventoryService.swift; sourceTree = "<group>"; };
+		B100000040 /* LeftoverFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeftoverFinder.swift; sourceTree = "<group>"; };
+		B100000041 /* DuplicateFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateFinder.swift; sourceTree = "<group>"; };
+		B100000042 /* DiskIndexService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskIndexService.swift; sourceTree = "<group>"; };
+		B100000043 /* MaintenanceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceService.swift; sourceTree = "<group>"; };
+		B100000044 /* PrivilegedRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivilegedRunner.swift; sourceTree = "<group>"; };
+		B100000045 /* SystemJunkViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemJunkViewModel.swift; sourceTree = "<group>"; };
+		B100000046 /* UninstallerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UninstallerViewModel.swift; sourceTree = "<group>"; };
+		B100000047 /* DuplicatesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicatesViewModel.swift; sourceTree = "<group>"; };
+		B100000048 /* SpaceLensViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceLensViewModel.swift; sourceTree = "<group>"; };
+		B100000049 /* SmartScanViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartScanViewModel.swift; sourceTree = "<group>"; };
+		B100000050 /* MaintenanceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceViewModel.swift; sourceTree = "<group>"; };
+		B100000051 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		B100000052 /* DiskUsageRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskUsageRing.swift; sourceTree = "<group>"; };
+		B100000053 /* ModuleCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleCard.swift; sourceTree = "<group>"; };
+		B100000054 /* RiskBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiskBadge.swift; sourceTree = "<group>"; };
+		B100000055 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		B100000056 /* CleanConfirmationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanConfirmationSheet.swift; sourceTree = "<group>"; };
+		B100000057 /* CleanResultsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanResultsSheet.swift; sourceTree = "<group>"; };
+		B100000058 /* SystemJunkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemJunkView.swift; sourceTree = "<group>"; };
+		B100000059 /* JunkGroupRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JunkGroupRow.swift; sourceTree = "<group>"; };
+		B100000060 /* UninstallerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UninstallerView.swift; sourceTree = "<group>"; };
+		B100000061 /* AppRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRow.swift; sourceTree = "<group>"; };
+		B100000062 /* LeftoverListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeftoverListView.swift; sourceTree = "<group>"; };
+		B100000063 /* DuplicatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicatesView.swift; sourceTree = "<group>"; };
+		B100000064 /* DuplicateGroupRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateGroupRow.swift; sourceTree = "<group>"; };
+		B100000065 /* SpaceLensView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceLensView.swift; sourceTree = "<group>"; };
+		B100000066 /* TreemapCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreemapCanvas.swift; sourceTree = "<group>"; };
+		B100000067 /* TreemapLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreemapLayout.swift; sourceTree = "<group>"; };
+		B100000068 /* BreadcrumbBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreadcrumbBar.swift; sourceTree = "<group>"; };
+		B100000069 /* SmartScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartScanView.swift; sourceTree = "<group>"; };
+		B100000070 /* MaintenanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceView.swift; sourceTree = "<group>"; };
+		B100000071 /* MaintenanceTaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceTaskRow.swift; sourceTree = "<group>"; };
+		B100000072 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		B100000073 /* LargeFilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeFilesView.swift; sourceTree = "<group>"; };
+		B100000074 /* SafetyEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafetyEngineTests.swift; sourceTree = "<group>"; };
+		B100000075 /* TreemapLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreemapLayoutTests.swift; sourceTree = "<group>"; };
+		B100000076 /* LeftoverFinderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeftoverFinderTests.swift; sourceTree = "<group>"; };
+		B100000077 /* DuplicateFinderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateFinderTests.swift; sourceTree = "<group>"; };
+		C100000002 /* MacCleanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacCleanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B100000078 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		D100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D100000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -68,6 +190,7 @@
 			isa = PBXGroup;
 			children = (
 				E100000002 /* MacClean */,
+				E100000012 /* MacCleanTests */,
 				E100000007 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -76,10 +199,12 @@
 			isa = PBXGroup;
 			children = (
 				B100000001 /* MacCleanApp.swift */,
+				E100000008 /* App */,
 				E100000003 /* Models */,
 				E100000004 /* Services */,
 				E100000005 /* ViewModels */,
 				E100000006 /* Views */,
+				B100000078 /* Assets.xcassets */,
 				B100000020 /* MacClean.entitlements */,
 				B100000021 /* Info.plist */,
 			);
@@ -92,6 +217,13 @@
 				B100000002 /* CleanupCategory.swift */,
 				B100000003 /* FileItem.swift */,
 				B100000004 /* ScanConfiguration.swift */,
+				B100000025 /* RiskLevel.swift */,
+				B100000026 /* JunkGroup.swift */,
+				B100000027 /* InstalledApp.swift */,
+				B100000028 /* DuplicateGroup.swift */,
+				B100000029 /* DirNode.swift */,
+				B100000030 /* MaintenanceTask.swift */,
+				B100000031 /* FileKind.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -99,11 +231,22 @@
 		E100000004 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				E100000009 /* Safety */,
 				B100000005 /* SizeFormatter.swift */,
 				B100000006 /* CategoryDetector.swift */,
 				B100000007 /* PermissionChecker.swift */,
 				B100000008 /* FileScanner.swift */,
 				B100000009 /* DeletionService.swift */,
+				B100000035 /* DiskStatsService.swift */,
+				B100000036 /* URLSize.swift */,
+				B100000037 /* JunkScanner.swift */,
+				B100000038 /* XcodeJunkScanner.swift */,
+				B100000039 /* AppInventoryService.swift */,
+				B100000040 /* LeftoverFinder.swift */,
+				B100000041 /* DuplicateFinder.swift */,
+				B100000042 /* DiskIndexService.swift */,
+				B100000043 /* MaintenanceService.swift */,
+				B100000044 /* PrivilegedRunner.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -111,7 +254,13 @@
 		E100000005 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
-				B100000010 /* ScannerViewModel.swift */,
+				B100000010 /* LargeFilesViewModel.swift */,
+				B100000045 /* SystemJunkViewModel.swift */,
+				B100000046 /* UninstallerViewModel.swift */,
+				B100000047 /* DuplicatesViewModel.swift */,
+				B100000048 /* SpaceLensViewModel.swift */,
+				B100000049 /* SmartScanViewModel.swift */,
+				B100000050 /* MaintenanceViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -119,13 +268,24 @@
 		E100000006 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				E100000010 /* Dashboard */,
+				E100000011 /* Shared */,
+				E100000013 /* SystemJunk */,
+				E100000014 /* Uninstaller */,
+				E100000015 /* Duplicates */,
+				E100000016 /* SpaceLens */,
+				E100000017 /* SmartScan */,
+				E100000018 /* Maintenance */,
+				E100000019 /* MenuBar */,
 				B100000011 /* CategoryBadge.swift */,
 				B100000012 /* FilterBar.swift */,
 				B100000013 /* ScanControlBar.swift */,
 				B100000014 /* BulkActionBar.swift */,
 				B100000015 /* PermissionAlertView.swift */,
 				B100000016 /* DeleteConfirmationView.swift */,
+				B100000022 /* DeletionResultsView.swift */,
 				B100000017 /* FileListView.swift */,
+				B100000073 /* LargeFilesView.swift */,
 				B100000018 /* ContentView.swift */,
 				B100000019 /* SettingsView.swift */,
 			);
@@ -136,8 +296,124 @@
 			isa = PBXGroup;
 			children = (
 				C100000001 /* MacClean.app */,
+				C100000002 /* MacCleanTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E100000008 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B100000023 /* AppModule.swift */,
+				B100000024 /* AppState.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E100000009 /* Safety */ = {
+			isa = PBXGroup;
+			children = (
+				B100000032 /* SafetyRules.swift */,
+				B100000033 /* SafetyEngine.swift */,
+				B100000034 /* ExclusionStore.swift */,
+			);
+			path = Safety;
+			sourceTree = "<group>";
+		};
+		E100000010 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				B100000051 /* DashboardView.swift */,
+				B100000052 /* DiskUsageRing.swift */,
+				B100000053 /* ModuleCard.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		E100000011 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B100000054 /* RiskBadge.swift */,
+				B100000055 /* EmptyStateView.swift */,
+				B100000056 /* CleanConfirmationSheet.swift */,
+				B100000057 /* CleanResultsSheet.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E100000012 /* MacCleanTests */ = {
+			isa = PBXGroup;
+			children = (
+				B100000074 /* SafetyEngineTests.swift */,
+				B100000075 /* TreemapLayoutTests.swift */,
+				B100000076 /* LeftoverFinderTests.swift */,
+				B100000077 /* DuplicateFinderTests.swift */,
+			);
+			path = MacCleanTests;
+			sourceTree = "<group>";
+		};
+		E100000013 /* SystemJunk */ = {
+			isa = PBXGroup;
+			children = (
+				B100000058 /* SystemJunkView.swift */,
+				B100000059 /* JunkGroupRow.swift */,
+			);
+			path = SystemJunk;
+			sourceTree = "<group>";
+		};
+		E100000014 /* Uninstaller */ = {
+			isa = PBXGroup;
+			children = (
+				B100000060 /* UninstallerView.swift */,
+				B100000061 /* AppRow.swift */,
+				B100000062 /* LeftoverListView.swift */,
+			);
+			path = Uninstaller;
+			sourceTree = "<group>";
+		};
+		E100000015 /* Duplicates */ = {
+			isa = PBXGroup;
+			children = (
+				B100000063 /* DuplicatesView.swift */,
+				B100000064 /* DuplicateGroupRow.swift */,
+			);
+			path = Duplicates;
+			sourceTree = "<group>";
+		};
+		E100000016 /* SpaceLens */ = {
+			isa = PBXGroup;
+			children = (
+				B100000065 /* SpaceLensView.swift */,
+				B100000066 /* TreemapCanvas.swift */,
+				B100000067 /* TreemapLayout.swift */,
+				B100000068 /* BreadcrumbBar.swift */,
+			);
+			path = SpaceLens;
+			sourceTree = "<group>";
+		};
+		E100000017 /* SmartScan */ = {
+			isa = PBXGroup;
+			children = (
+				B100000069 /* SmartScanView.swift */,
+			);
+			path = SmartScan;
+			sourceTree = "<group>";
+		};
+		E100000018 /* Maintenance */ = {
+			isa = PBXGroup;
+			children = (
+				B100000070 /* MaintenanceView.swift */,
+				B100000071 /* MaintenanceTaskRow.swift */,
+			);
+			path = Maintenance;
+			sourceTree = "<group>";
+		};
+		E100000019 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				B100000072 /* MenuBarView.swift */,
+			);
+			path = MenuBar;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -159,6 +435,23 @@
 			productName = MacClean;
 			productReference = C100000001 /* MacClean.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F100000006 /* MacCleanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = G100000007 /* Build configuration list for PBXNativeTarget "MacCleanTests" */;
+			buildPhases = (
+				F100000005 /* Sources */,
+				D100000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				H100000001 /* PBXTargetDependency */,
+			);
+			name = MacCleanTests;
+			productName = MacCleanTests;
+			productReference = C100000002 /* MacCleanTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -184,15 +477,35 @@
 			projectRoot = "";
 			targets = (
 				F100000001 /* MacClean */,
+				F100000006 /* MacCleanTests */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXContainerItemProxy section */
+		H100000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F100000004 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F100000001;
+			remoteInfo = MacClean;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		H100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F100000001 /* MacClean */;
+			targetProxy = H100000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXResourcesBuildPhase section */
 		F100000003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A100000076 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -212,7 +525,7 @@
 				A100000007 /* PermissionChecker.swift in Sources */,
 				A100000008 /* FileScanner.swift in Sources */,
 				A100000009 /* DeletionService.swift in Sources */,
-				A100000010 /* ScannerViewModel.swift in Sources */,
+				A100000010 /* LargeFilesViewModel.swift in Sources */,
 				A100000011 /* CategoryBadge.swift in Sources */,
 				A100000012 /* FilterBar.swift in Sources */,
 				A100000013 /* ScanControlBar.swift in Sources */,
@@ -222,6 +535,69 @@
 				A100000017 /* FileListView.swift in Sources */,
 				A100000018 /* ContentView.swift in Sources */,
 				A100000019 /* SettingsView.swift in Sources */,
+				A100000020 /* DeletionResultsView.swift in Sources */,
+				A100000021 /* AppModule.swift in Sources */,
+				A100000022 /* AppState.swift in Sources */,
+				A100000023 /* RiskLevel.swift in Sources */,
+				A100000024 /* JunkGroup.swift in Sources */,
+				A100000025 /* InstalledApp.swift in Sources */,
+				A100000026 /* DuplicateGroup.swift in Sources */,
+				A100000027 /* DirNode.swift in Sources */,
+				A100000028 /* MaintenanceTask.swift in Sources */,
+				A100000029 /* FileKind.swift in Sources */,
+				A100000030 /* SafetyRules.swift in Sources */,
+				A100000031 /* SafetyEngine.swift in Sources */,
+				A100000032 /* ExclusionStore.swift in Sources */,
+				A100000033 /* DiskStatsService.swift in Sources */,
+				A100000034 /* URLSize.swift in Sources */,
+				A100000035 /* JunkScanner.swift in Sources */,
+				A100000036 /* XcodeJunkScanner.swift in Sources */,
+				A100000037 /* AppInventoryService.swift in Sources */,
+				A100000038 /* LeftoverFinder.swift in Sources */,
+				A100000039 /* DuplicateFinder.swift in Sources */,
+				A100000040 /* DiskIndexService.swift in Sources */,
+				A100000041 /* MaintenanceService.swift in Sources */,
+				A100000042 /* PrivilegedRunner.swift in Sources */,
+				A100000043 /* SystemJunkViewModel.swift in Sources */,
+				A100000044 /* UninstallerViewModel.swift in Sources */,
+				A100000045 /* DuplicatesViewModel.swift in Sources */,
+				A100000046 /* SpaceLensViewModel.swift in Sources */,
+				A100000047 /* SmartScanViewModel.swift in Sources */,
+				A100000048 /* MaintenanceViewModel.swift in Sources */,
+				A100000049 /* DashboardView.swift in Sources */,
+				A100000050 /* DiskUsageRing.swift in Sources */,
+				A100000051 /* ModuleCard.swift in Sources */,
+				A100000052 /* RiskBadge.swift in Sources */,
+				A100000053 /* EmptyStateView.swift in Sources */,
+				A100000054 /* CleanConfirmationSheet.swift in Sources */,
+				A100000055 /* CleanResultsSheet.swift in Sources */,
+				A100000056 /* SystemJunkView.swift in Sources */,
+				A100000057 /* JunkGroupRow.swift in Sources */,
+				A100000058 /* UninstallerView.swift in Sources */,
+				A100000059 /* AppRow.swift in Sources */,
+				A100000060 /* LeftoverListView.swift in Sources */,
+				A100000061 /* DuplicatesView.swift in Sources */,
+				A100000062 /* DuplicateGroupRow.swift in Sources */,
+				A100000063 /* SpaceLensView.swift in Sources */,
+				A100000064 /* TreemapCanvas.swift in Sources */,
+				A100000065 /* TreemapLayout.swift in Sources */,
+				A100000066 /* BreadcrumbBar.swift in Sources */,
+				A100000067 /* SmartScanView.swift in Sources */,
+				A100000068 /* MaintenanceView.swift in Sources */,
+				A100000069 /* MaintenanceTaskRow.swift in Sources */,
+				A100000070 /* MenuBarView.swift in Sources */,
+				A100000071 /* LargeFilesView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F100000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000072 /* SafetyEngineTests.swift in Sources */,
+				A100000073 /* TreemapLayoutTests.swift in Sources */,
+				A100000074 /* LeftoverFinderTests.swift in Sources */,
+				A100000075 /* DuplicateFinderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -396,6 +772,42 @@
 			};
 			name = Release;
 		};
+		G100000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macclean.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacClean.app/Contents/MacOS/MacClean";
+			};
+			name = Debug;
+		};
+		G100000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macclean.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacClean.app/Contents/MacOS/MacClean";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -413,6 +825,15 @@
 			buildConfigurations = (
 				G100000005 /* Debug */,
 				G100000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		G100000007 /* Build configuration list for PBXNativeTarget "MacCleanTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G100000008 /* Debug */,
+				G100000009 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

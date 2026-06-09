@@ -1,13 +1,35 @@
+import AppKit
 import SwiftUI
 
 struct SettingsView: View {
-    @Environment(ScannerViewModel.self) private var viewModel
+    var body: some View {
+        TabView {
+            GeneralSettingsTab()
+                .tabItem { Label("General", systemImage: "gearshape") }
+            SafetySettingsTab()
+                .tabItem { Label("Safety", systemImage: "checkmark.shield") }
+            PermissionsSettingsTab()
+                .tabItem { Label("Permissions", systemImage: "lock.shield") }
+        }
+        .frame(width: 480, height: 380)
+    }
+}
+
+// MARK: - General
+
+private struct GeneralSettingsTab: View {
+    @Environment(LargeFilesViewModel.self) private var viewModel
+    @AppStorage("showMenuBarExtra") private var showMenuBar = true
 
     var body: some View {
         @Bindable var vm = viewModel
 
         Form {
-            Section("Scanning") {
+            Section("Appearance") {
+                Toggle("Show disk monitor in the menu bar", isOn: $showMenuBar)
+            }
+
+            Section("Large & Old Files scan") {
                 HStack {
                     Text("Default minimum size:")
                     Spacer()
@@ -36,11 +58,94 @@ struct SettingsView: View {
                     }
                 }
                 .pickerStyle(.radioGroup)
+                Text("Permanent deletion is only ever applied to items the safety engine verifies as regenerable; everything else goes to the Trash.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .formStyle(.grouped)
+    }
+}
+
+// MARK: - Safety
+
+private struct SafetySettingsTab: View {
+    @Environment(AppState.self) private var appState
+    @AppStorage("oldDownloadsAgeDays") private var oldDownloadsAgeDays = 180
+
+    var body: some View {
+        Form {
+            Section("Excluded locations") {
+                if appState.exclusionStore.excludedPaths.isEmpty {
+                    Text("MacClean never scans or deletes anything you exclude here.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(appState.exclusionStore.excludedPaths, id: \.self) { path in
+                        HStack {
+                            Text(path)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                                .help(path)
+                            Spacer()
+                            Button {
+                                appState.exclusionStore.remove(path)
+                            } label: {
+                                Image(systemName: "minus.circle")
+                            }
+                            .buttonStyle(.plain)
+                            .help("Remove exclusion")
+                        }
+                    }
+                }
+
+                Button {
+                    addExclusion()
+                } label: {
+                    Label("Add Folder…", systemImage: "plus")
+                }
             }
 
-            Section("Permissions") {
+            Section("System Junk") {
+                Stepper(value: $oldDownloadsAgeDays, in: 30...720, step: 30) {
+                    HStack {
+                        Text("Treat downloads as old after:")
+                        Spacer()
+                        Text("\(oldDownloadsAgeDays) days")
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    }
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+
+    private func addExclusion() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = true
+        panel.allowsMultipleSelection = true
+        panel.prompt = "Exclude"
+        panel.message = "MacClean will never touch the selected items."
+        if panel.runModal() == .OK {
+            for url in panel.urls {
+                appState.exclusionStore.add(url)
+            }
+        }
+    }
+}
+
+// MARK: - Permissions
+
+private struct PermissionsSettingsTab: View {
+    @Environment(AppState.self) private var appState
+
+    var body: some View {
+        Form {
+            Section("Full Disk Access") {
                 HStack {
-                    if viewModel.hasFullDiskAccess {
+                    if appState.hasFullDiskAccess {
                         Label("Full Disk Access granted", systemImage: "checkmark.circle.fill")
                             .foregroundStyle(.green)
                     } else {
@@ -56,11 +161,14 @@ struct SettingsView: View {
                 }
 
                 Button("Re-check Permissions") {
-                    viewModel.checkPermissions()
+                    appState.checkPermissions()
                 }
+
+                Text("Without Full Disk Access, scans skip Library caches, Mail data, and other protected locations.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
-        .frame(width: 450, height: 350)
     }
 }

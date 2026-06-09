@@ -4,5 +4,7 @@
 <dict>
 	<key>NSFullDiskAccessUsageDescription</key>
 	<string>Mac Clean needs Full Disk Access to scan all directories for large files, caches, logs, and developer artifacts.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Mac Clean runs maintenance tasks (like rebuilding the Spotlight index) that require administrator privileges.</string>
 </dict>
 </plist>

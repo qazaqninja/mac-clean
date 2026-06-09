@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @Environment(ScannerViewModel.self) private var viewModel
+    @Environment(AppState.self) private var appState
 
     var body: some View {
         NavigationSplitView {
@@ -10,17 +10,10 @@ struct ContentView: View {
             detail
         }
         .sheet(isPresented: Binding(
-            get: { viewModel.showPermissionAlert },
-            set: { viewModel.showPermissionAlert = $0 }
+            get: { appState.showPermissionAlert },
+            set: { appState.showPermissionAlert = $0 }
         )) {
             PermissionAlertView()
-        }
-        .sheet(isPresented: Binding(
-            get: { viewModel.showDeleteConfirmation },
-            set: { viewModel.showDeleteConfirmation = $0 }
-        )) {
-            DeleteConfirmationView()
-                .environment(viewModel)
         }
     }
 
@@ -28,99 +21,49 @@ struct ContentView: View {
 
     private var sidebar: some View {
         List(selection: Binding(
-            get: { viewModel.selectedCategory },
-            set: { viewModel.selectedCategory = $0 }
+            get: { Optional(appState.selectedModule) },
+            set: { if let module = $0 { appState.selectedModule = module } }
         )) {
-            Section("Categories") {
-                ForEach(viewModel.categorySummary, id: \.category) { summary in
-                    NavigationLink(value: summary.category) {
-                        HStack {
-                            Label(summary.category.displayName, systemImage: summary.category.icon)
-                                .foregroundStyle(summary.category.color)
-                            Spacer()
-                            VStack(alignment: .trailing, spacing: 2) {
-                                Text(SizeFormatter.shared.format(bytes: summary.size))
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                                    .monospacedDigit()
-                                Text("\(summary.count) items")
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
+            ForEach(AppModule.sidebarSections) { section in
+                Section(section.title) {
+                    ForEach(section.modules) { module in
+                        Label(module.displayName, systemImage: module.icon)
+                            .tag(module)
                     }
                 }
             }
-
-            Section {
-                HStack {
-                    Text("Total")
-                        .fontWeight(.semibold)
-                    Spacer()
-                    Text(SizeFormatter.shared.format(bytes: viewModel.totalSize))
-                        .fontWeight(.bold)
-                        .monospacedDigit()
-                }
-            }
-
-            Section {
-                Button {
-                    viewModel.selectedCategory = nil
-                } label: {
-                    Label("Show All", systemImage: "line.3.horizontal.decrease.circle")
-                }
-                .disabled(viewModel.selectedCategory == nil)
-            }
         }
         .listStyle(.sidebar)
-        .navigationSplitViewColumnWidth(min: 200, ideal: 240)
+        .navigationSplitViewColumnWidth(min: 190, ideal: 220)
     }
 
-    // MARK: - Detail
+    // MARK: - Detail router
 
+    @ViewBuilder
     private var detail: some View {
-        VStack(spacing: 0) {
-            ScanControlBar()
-
-            Divider()
-
-            if !viewModel.items.isEmpty {
-                FilterBar()
-                Divider()
-                BulkActionBar()
-                Divider()
-            }
-
-            if viewModel.scanState == .idle && viewModel.items.isEmpty {
-                emptyState
-            } else if viewModel.items.isEmpty && viewModel.scanState == .completed {
-                noResultsState
-            } else {
-                FileListView()
-            }
-        }
-    }
-
-    private var emptyState: some View {
-        ContentUnavailableView {
-            Label("Ready to Scan", systemImage: "magnifyingglass")
-        } description: {
-            Text("Set your minimum file size threshold and press Scan to find large files and folders.")
-        } actions: {
-            Button {
-                viewModel.startScan()
-            } label: {
-                Label("Start Scan", systemImage: "magnifyingglass")
-            }
-            .buttonStyle(.borderedProminent)
-        }
-    }
-
-    private var noResultsState: some View {
-        ContentUnavailableView {
-            Label("No Items Found", systemImage: "doc.questionmark")
-        } description: {
-            Text("No files or folders were found above the minimum size threshold. Try lowering the threshold and scanning again.")
+        switch appState.selectedModule {
+        case .dashboard:
+            DashboardView()
+        case .smartScan:
+            SmartScanView()
+                .environment(appState.smartScan)
+        case .systemJunk:
+            SystemJunkView()
+                .environment(appState.systemJunk)
+        case .uninstaller:
+            UninstallerView()
+                .environment(appState.uninstaller)
+        case .duplicates:
+            DuplicatesView()
+                .environment(appState.duplicates)
+        case .spaceLens:
+            SpaceLensView()
+                .environment(appState.spaceLens)
+        case .largeFiles:
+            LargeFilesView()
+        case .maintenance:
+            MaintenanceView()
+                .environment(appState.maintenance)
         }
     }
 }

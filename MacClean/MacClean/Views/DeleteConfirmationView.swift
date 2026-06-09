@@ -1,8 +1,19 @@
 import SwiftUI
 
 struct DeleteConfirmationView: View {
-    @Environment(ScannerViewModel.self) private var viewModel
-    @Environment(\.dismiss) private var dismiss
+    @Environment(LargeFilesViewModel.self) private var viewModel
+    @State private var allowRisky = false
+
+    private var riskCounts: [(RiskLevel, Int)] {
+        RiskLevel.allCases.compactMap { level in
+            let count = viewModel.selectedItems.filter { $0.riskLevel == level }.count
+            return count > 0 ? (level, count) : nil
+        }
+    }
+
+    private var riskyCount: Int {
+        viewModel.selectedItems.filter { $0.riskLevel == .risky }.count
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -15,14 +26,33 @@ struct DeleteConfirmationView: View {
                 .fontWeight(.bold)
 
             if viewModel.deletionMode == .permanent {
-                Label("This action cannot be undone!", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.red)
-                    .fontWeight(.semibold)
+                Label(
+                    "Only verified-safe items are deleted permanently; the rest go to the Trash.",
+                    systemImage: "exclamationmark.triangle.fill"
+                )
+                .foregroundStyle(.orange)
+                .font(.caption)
             }
 
-            VStack(alignment: .leading, spacing: 4) {
-                Text("\(viewModel.selectedItems.count) items — \(SizeFormatter.shared.format(bytes: viewModel.totalSelectedSize))")
-                    .fontWeight(.medium)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("\(viewModel.selectedItems.count) items — \(SizeFormatter.shared.format(bytes: viewModel.totalSelectedSize))")
+                        .fontWeight(.medium)
+
+                    Spacer()
+
+                    HStack(spacing: 6) {
+                        ForEach(riskCounts, id: \.0) { level, count in
+                            HStack(spacing: 2) {
+                                RiskBadge(level: level)
+                                Text("× \(count)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .monospacedDigit()
+                            }
+                        }
+                    }
+                }
 
                 if viewModel.totalSelectedSize > 1_073_741_824 { // > 1 GB
                     Label("Large deletion (> 1 GB)", systemImage: "exclamationmark.triangle")
@@ -56,16 +86,24 @@ struct DeleteConfirmationView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
+            if riskyCount > 0 {
+                Toggle(isOn: $allowRisky) {
+                    Text("Also delete \(riskyCount) risky item\(riskyCount == 1 ? "" : "s") — I understand they may break apps or lose data")
+                        .font(.caption)
+                }
+                .toggleStyle(.checkbox)
+            }
+
             HStack(spacing: 12) {
                 Button("Cancel") {
-                    dismiss()
+                    viewModel.showDeleteConfirmation = false
                 }
                 .buttonStyle(.bordered)
                 .keyboardShortcut(.cancelAction)
 
                 Button(role: .destructive) {
-                    viewModel.deleteSelected()
-                    dismiss()
+                    viewModel.deleteSelected(allowRisky: allowRisky)
+                    viewModel.showDeleteConfirmation = false
                 } label: {
                     Text(viewModel.deletionMode == .trash ? "Move to Trash" : "Delete Permanently")
                 }
@@ -75,6 +113,6 @@ struct DeleteConfirmationView: View {
             }
         }
         .padding(24)
-        .frame(width: 500)
+        .frame(width: 520)
     }
 }

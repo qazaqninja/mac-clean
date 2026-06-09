@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct ScanControlBar: View {
-    @Environment(ScannerViewModel.self) private var viewModel
+    @Environment(LargeFilesViewModel.self) private var viewModel
+    @Environment(AppState.self) private var appState
 
     var body: some View {
         @Bindable var vm = viewModel
@@ -50,6 +51,16 @@ struct ScanControlBar: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.return, modifiers: .command)
+
+                if viewModel.indexAvailable {
+                    Button {
+                        viewModel.loadFromIndex()
+                    } label: {
+                        Label("From Disk Map", systemImage: "chart.pie")
+                    }
+                    .buttonStyle(.bordered)
+                    .help("Instantly reuse the file list from the last Space Lens scan.")
+                }
             }
 
             Spacer()
@@ -66,7 +77,22 @@ struct ScanControlBar: View {
                 .foregroundStyle(.secondary)
             }
 
-            if !viewModel.hasFullDiskAccess {
+            if let scanError = viewModel.scanError {
+                Label(scanError, systemImage: "xmark.circle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .lineLimit(1)
+            } else if viewModel.scanState == .completed && viewModel.skippedDirectories > 0 {
+                Button {
+                    appState.showPermissionAlert = true
+                } label: {
+                    Label("\(viewModel.skippedDirectories) directories skipped", systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
+                .buttonStyle(.plain)
+                .help("Some directories could not be scanned due to missing permissions. Click to grant Full Disk Access.")
+            } else if !appState.hasFullDiskAccess {
                 Label("Limited scan", systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
                     .foregroundStyle(.orange)

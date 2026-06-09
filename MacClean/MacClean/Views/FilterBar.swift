@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct FilterBar: View {
-    @Environment(ScannerViewModel.self) private var viewModel
+    @Environment(LargeFilesViewModel.self) private var viewModel
 
     var body: some View {
         @Bindable var vm = viewModel
@@ -29,11 +29,29 @@ struct FilterBar: View {
 
             Spacer()
 
+            Picker("Kind", selection: $vm.kindFilter) {
+                Text("All kinds").tag(FileKind?.none)
+                ForEach(FileKind.allCases) { kind in
+                    Label(kind.displayName, systemImage: kind.icon)
+                        .tag(FileKind?.some(kind))
+                }
+            }
+            .pickerStyle(.menu)
+            .frame(width: 120)
+
+            Picker("Age", selection: $vm.ageFilter) {
+                ForEach(AgeFilter.allCases) { age in
+                    Text(age.rawValue).tag(age)
+                }
+            }
+            .pickerStyle(.menu)
+            .frame(width: 110)
+
             Picker("Sort", selection: $vm.sortOrder) {
-                Text("Size ↓").tag(ScannerViewModel.SortOrder.sizeDescending)
-                Text("Size ↑").tag(ScannerViewModel.SortOrder.sizeAscending)
-                Text("Name").tag(ScannerViewModel.SortOrder.nameAscending)
-                Text("Date").tag(ScannerViewModel.SortOrder.dateDescending)
+                Text("Size ↓").tag(LargeFilesViewModel.SortOrder.sizeDescending)
+                Text("Size ↑").tag(LargeFilesViewModel.SortOrder.sizeAscending)
+                Text("Name").tag(LargeFilesViewModel.SortOrder.nameAscending)
+                Text("Date").tag(LargeFilesViewModel.SortOrder.dateDescending)
             }
             .pickerStyle(.menu)
             .frame(width: 100)

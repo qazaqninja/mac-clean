@@ -2,21 +2,31 @@ import SwiftUI
 
 @main
 struct MacCleanApp: App {
-    @State private var viewModel = ScannerViewModel()
+    @State private var appState = AppState()
+    @State private var scannerViewModel = LargeFilesViewModel()
+    @AppStorage("showMenuBarExtra") private var showMenuBar = true
 
     var body: some Scene {
-        WindowGroup {
+        WindowGroup(id: "main") {
             ContentView()
-                .environment(viewModel)
+                .environment(appState)
+                .environment(scannerViewModel)
                 .onAppear {
-                    viewModel.checkPermissions()
+                    appState.onLaunch()
                 }
         }
-        .defaultSize(width: 1000, height: 700)
+        .defaultSize(width: 1100, height: 720)
+
+        MenuBarExtra("MacClean", systemImage: "internaldrive", isInserted: $showMenuBar) {
+            MenuBarView()
+                .environment(appState)
+        }
+        .menuBarExtraStyle(.window)
 
         Settings {
             SettingsView()
-                .environment(viewModel)
+                .environment(appState)
+                .environment(scannerViewModel)
         }
     }
 }
